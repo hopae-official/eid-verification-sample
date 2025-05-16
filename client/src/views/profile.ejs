@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= title %>
+  </title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="profile-container">
+      <h1>User Profile</h1>
+      <p class="success-message">eID Authentication Successful!</p>
+
+      <div class="profile-card">
+        <div class="avatar">
+          <div class="user-icon">
+            <span>
+              <%= userInfo.name.charAt(0) %>
+            </span>
+          </div>
+        </div>
+
+        <div class="user-details">
+          <div class="user-info-item">
+            <span class="item-label">Name:</span>
+            <span class="item-value">
+              <%= userInfo.name %>
+            </span>
+          </div>
+
+          <div class="user-info-item">
+            <span class="item-label">National ID:</span>
+            <span class="item-value">
+              <%= userInfo.nationalId %>
+            </span>
+          </div>
+
+          <div class="user-info-item">
+            <span class="item-label">Date of Birth:</span>
+            <span class="item-value">
+              <%= userInfo.dateOfBirth %>
+            </span>
+          </div>
+
+          <div class="user-info-item">
+            <span class="item-label">Nationality:</span>
+            <span class="item-value">
+              <%= userInfo.nationality %>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="verification-info">
+        <h3>Verification Information</h3>
+        <p>User identity has been successfully verified.</p>
+        <p>eID verification has been securely completed and a token has been issued.</p>
+      </div>
+
+      <a href="/" class="btn btn-primary">Home</a>
+    </div>
+  </div>
+</body>
+
+</html>

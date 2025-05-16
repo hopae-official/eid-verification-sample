@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= title %>
+  </title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>Authenticate with eID</h1>
+    <p>Click the button below to complete authentication in the eID app</p>
+
+    <div class="link-container">
+      <a href="<%= authUrl %>" class="btn btn-primary btn-large">Authenticate with eID App</a>
+      <p class="info">Clicking the button will open the eID app</p>
+    </div>
+
+    <p class="note">
+      <b>Note:</b> On a real device, this link would automatically launch the eID app.<br>
+      In this demo, we are using a virtual eID system.
+    </p>
+
+    <a href="/" class="btn btn-secondary">Return to Home</a>
+  </div>
+</body>
+
+</html>

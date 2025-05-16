@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= title %>
+  </title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>Authenticate with QR Code</h1>
+    <p>Scan the QR code below with your eID app</p>
+
+    <div class="qr-container">
+      <img src="<%= qrCodeImage %>" alt="eID Authentication QR Code">
+    </div>
+
+    <div class="auth-status" id="authStatus">
+      <p>Waiting for authentication...</p>
+      <div class="spinner"></div>
+    </div>
+
+    <a href="/" class="btn btn-secondary">Return to Home</a>
+  </div>
+
+  <script>
+    // Function to check authentication status
+    function checkAuthStatus() {
+      const sessionId = '<%= sessionId %>';
+      const verificationServerUrl = '<%= process.env.VERIFICATION_SERVER_URL || "http://localhost:3001/api" %>';
+
+      fetch(`${verificationServerUrl}/auth/status/${sessionId}`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'completed') {
+            // Update status message when authentication is complete
+            document.getElementById('authStatus').innerHTML = '<p class="success">Authentication complete! Redirecting...</p>';
+            // Automatically proceed to the next step (in real implementation, the verification server would handle the redirect)
+            // Here we just stop polling and don't navigate to the profile page
+            clearInterval(interval);
+          } else if (data.status === 'failed') {
+            document.getElementById('authStatus').innerHTML = '<p class="error">Authentication failed. Please try again.</p>';
+            clearInterval(interval);
+          }
+        })
+        .catch(error => {
+          console.error('Error checking auth status:', error);
+          document.getElementById('authStatus').innerHTML = '<p class="error">An error occurred. Please try again.</p>';
+          clearInterval(interval);
+        });
+    }
+
+    // Check authentication status every 5 seconds
+    const interval = setInterval(checkAuthStatus, 5000);
+
+    // First check after page load
+    document.addEventListener('DOMContentLoaded', checkAuthStatus);
+  </script>
+</body>
+
+</html>

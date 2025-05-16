@@ -1,0 +1,45 @@
+<!-- views/home.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= title %>
+  </title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>eID Verification Demo</h1>
+    <p>This is a demo site demonstrating Virtual Nation eID verification.</p>
+
+    <div class="auth-options">
+      <div class="auth-option">
+        <h2>Start on Desktop (Cross-Device)</h2>
+        <p>Scan the QR code to complete authentication on your mobile device.</p>
+        <a href="/auth/qr" class="btn btn-primary">Authenticate with QR Code</a>
+      </div>
+
+      <div class="auth-option">
+        <h2>Start on Mobile (Same-Device)</h2>
+        <p>Click the link to complete authentication directly on your mobile device.</p>
+        <a href="/auth/link" class="btn btn-secondary">Authenticate with Link</a>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>What is eID?</h3>
+      <p>
+        Electronic Identity (eID) is a system that allows individuals to securely prove their identity in a digital environment.
+        Through this, users can conveniently access various online services and verify their identity.
+      </p>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+
+</html>

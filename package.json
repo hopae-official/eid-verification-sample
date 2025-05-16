@@ -1,0 +1,30 @@
+{
+  "name": "eid-verification-poc",
+  "version": "1.0.0",
+  "description": "Virtual Nation eID Verification POC",
+  "scripts": {
+    "install-all": "npm run install-client && npm run install-verification && npm run install-mock-eid",
+    "install-client": "cd client && npm install",
+    "install-verification": "cd verification-server && npm install",
+    "install-mock-eid": "cd mock-eid-api && npm install",
+    "start-all": "concurrently \"npm run start-mock-eid\" \"npm run start-verification\" \"npm run start-client\"",
+    "start-client": "cd client && npm start",
+    "start-verification": "cd verification-server && npm start",
+    "start-mock-eid": "cd mock-eid-api && npm start",
+    "build-all": "npm run build-client && npm run build-verification && npm run build-mock-eid",
+    "build-client": "cd client && npm run build",
+    "build-verification": "cd verification-server && npm run build",
+    "build-mock-eid": "cd mock-eid-api && npm run build"
+  },
+  "keywords": [
+    "eid",
+    "verification",
+    "authentication",
+    "identity"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
