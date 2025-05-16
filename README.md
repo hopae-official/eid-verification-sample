@@ -1,4 +1,4 @@
-## eID Verification POC
+## eID Verification Sample
 
 > # ⚠️ IMPORTANT WARNING ⚠️
 >
@@ -17,7 +17,7 @@ This is a sample implementation for an eID verification system of a virtual nati
 ### Project Structure
 
 ```
-eID-verification-poc/
+eID-verification-sample/
 ├── client/                      # Demo RP Website
 ├── verification-server/         # Verification Server
 └── mock-eid-api/                # Mock eID API Server
@@ -73,8 +73,8 @@ eID-verification-poc/
 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/eID-verification-poc.git
-cd eID-verification-poc
+git clone https://github.com/yourusername/eID-verification-sample.git
+cd eID-verification-sample
 ```
 
 2. Install and configure each service

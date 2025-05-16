@@ -1,7 +1,7 @@
 {
-  "name": "eid-verification-poc",
+  "name": "eid-verification-sample",
   "version": "1.0.0",
-  "description": "Virtual Nation eID Verification POC",
+  "description": "Virtual Nation eID Verification Sample",
   "scripts": {
     "install-all": "npm run install-client && npm run install-verification && npm run install-mock-eid",
     "install-client": "cd client && npm install",
